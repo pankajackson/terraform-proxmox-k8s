@@ -55,6 +55,10 @@ resource "proxmox_virtual_environment_vm" "lxa-k8s-worker" {
         gateway = var.network.gateway
       }
     }
+    
+    dns {
+      servers = var.network.dns.servers
+    }
 
     user_data_file_id = proxmox_virtual_environment_file.worker_cloud_init[count.index].id
 
